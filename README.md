@@ -17,8 +17,24 @@ If all of the courses prerequisites are valid courses, they go into a binary sea
 3. Choose option 2 to print the sorted course list or 3 to look up a course.
 4. Choose 9 to exit.
 
-## What I learned
+## Course Reflection
 
-This project taught me about C++ vectors, linked lists, hash tables, and binary trees. I see how my choice of data structure really depends on what the program needs to do. I used a hash table to check course IDs and a binary search tree to keep courses in a structure that could print them in order.
+### What problem was I solving?
 
-I also learned how to use breakpoints to follow my program one line at a time, which I thought will be very helpful for debugging a program. Testing the program with an actual file that had invalid prerequisites helped me verify that the program behaved as it should.
+The goal was to build a C++ course planner for ABCU academic advisors. The program needed to read course information from a CSV file, display courses in alphanumeric order by course ID, and let an advisor look up a course and see its prerequisites. It also needed to check that every prerequisite listed for a course appeared in the file.
+
+### How did I approach the problem?
+
+I wrote pseudocode and compared vectors, hash tables, and binary search trees based on how much time and memory they would use for the operations the planner needed. In my final program, I read the CSV file twice. The first pass stored course IDs in a hash table with separate chaining. The second pass used that table to check prerequisites and added valid courses to a binary search tree. An in-order traversal printed the courses in order. This helped me understand why the choice of data structure depends on what the program needs to do with the data.
+
+### How did I overcome roadblocks?
+
+One of my roadblocks was getting the program to open the CSV file. I saved a plain CSV copy in my project folder and tested the file path from there. I also learned to use breakpoints to follow the code one line at a time. In one test, the program loaded six courses and skipped two with invalid prerequisites. That showed me the validation worked and the program could continue reading after encountering an invalid course.
+
+### How did this project expand my approach to designing software?
+
+I learned to think through what the program needs to do before deciding how to store the data. Breaking the program into steps for loading, validating, storing, and displaying courses made it easier to turn my pseudocode into C++. I also learned to test inputs that might cause problems, such as an invalid prerequisite or a course ID typed in lowercase, alongside the usual menu choices.
+
+### How did this project change the way I write programs?
+
+I used names like `loadCourseIdTable`, `loadCourses`, and `searchCourse` so I could tell what each function does. Separating the loading, searching, and printing logic made the code easier to read and helped me find where a change belonged. For example, I could make the course search accept lowercase input while keeping the sorted course list working the same way.
